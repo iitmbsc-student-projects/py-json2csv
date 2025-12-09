@@ -4,11 +4,10 @@ A simple Python script that converts JSON files to CSV with automatic flattening
 
 ## Features
 
-- Convert single JSON file to CSV
-- Convert all JSON files in a folder (recursive)
-- Convert multiple specific JSON files
+- Convert one or more JSON files to CSV
 - Automatically flattens nested JSON structures
 - Output CSV files are saved alongside the input files
+- Works with bash glob patterns (`**/*.json`)
 
 ## Installation
 
@@ -17,7 +16,7 @@ A simple Python script that converts JSON files to CSV with automatic flattening
 No installation needed! Just run the script directly with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-SINGLE_FILE_PATH=data.json uv run json2csv.py
+uv run json2csv.py data.json
 ```
 
 uv automatically handles dependencies.
@@ -35,36 +34,24 @@ pip install -r requirements.txt
 
 ## Usage
 
-The script uses environment variables for input. Set exactly one of the following:
-
-### Convert a single file
+Pass JSON files as arguments:
 
 ```bash
-# Using uv
-SINGLE_FILE_PATH=path/to/file.json uv run json2csv.py
+# Single file
+uv run json2csv.py data.json
+python json2csv.py data.json
 
-# Using traditional Python
-SINGLE_FILE_PATH=path/to/file.json python json2csv.py
-```
+# Multiple files
+uv run json2csv.py file1.json file2.json file3.json
+python json2csv.py file1.json file2.json file3.json
 
-### Convert all JSON files in a folder (recursive)
+# All JSON files in current directory
+uv run json2csv.py *.json
+python json2csv.py *.json
 
-```bash
-# Using uv
-FOLDER_PATH=path/to/folder uv run json2csv.py
-
-# Using traditional Python
-FOLDER_PATH=path/to/folder python json2csv.py
-```
-
-### Convert multiple specific files
-
-```bash
-# Using uv
-MULTIPLE_FILE_PATHS="file1.json,file2.json,file3.json" uv run json2csv.py
-
-# Using traditional Python
-MULTIPLE_FILE_PATHS="file1.json,file2.json,file3.json" python json2csv.py
+# All JSON files recursively (bash expands this)
+uv run json2csv.py **/*.json
+python json2csv.py **/*.json
 ```
 
 ## Output
